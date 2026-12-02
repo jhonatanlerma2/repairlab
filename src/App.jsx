@@ -1,0 +1,70 @@
+// App.jsx — decide qué pantalla mostrar y dibuja la barra de navegación inferior.
+// La pantalla actual se guarda en el "#" de la dirección, por ejemplo:
+//   #equipos            → lista de equipos
+//   #equipo/3           → ficha del equipo número 3
+//   #reparacion/7       → reparación número 7
+// Así el botón "atrás" del teléfono funciona sin librerías extra.
+import { useEffect, useState } from 'react'
+import Home from './screens/Home.jsx'
+import Placeholder from './screens/Placeholder.jsx'
+import { EquiposLista, EquipoForm, EquipoDetalle } from './screens/Equipos.jsx'
+import { ReparacionNueva, ReparacionDetalle, Registro } from './screens/Reparaciones.jsx'
+import { Herramientas } from './screens/Herramientas.jsx'
+import { Ajustes } from './screens/Ajustes.jsx'
+import { SCREENS, NAV_LABELS } from './screens.js'
+
+function leerRuta() {
+  const [nombre = '', param] = window.location.hash.replace('#', '').split('/')
+  return { nombre: nombre || 'inicio', id: param ? Number(param) : undefined }
+}
+
+export default function App() {
+  const [ruta, setRuta] = useState(leerRuta)
+
+  useEffect(() => {
+    const onHash = () => { setRuta(leerRuta()); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  // go('equipo/3') cambia de pantalla. Con { replace: true } no deja la pantalla actual en el historial.
+  const go = (destino, { replace = false } = {}) => {
+    const hash = destino === 'inicio' ? '' : `#${destino}`
+    if (replace) { history.replaceState(null, '', hash || window.location.pathname); setRuta(leerRuta()) }
+    else window.location.hash = hash
+  }
+
+  const { nombre, id } = ruta
+  let pantalla
+  switch (nombre) {
+    case 'inicio': pantalla = <Home go={go} />; break
+    case 'equipos': pantalla = <EquiposLista go={go} />; break
+    case 'equipo-nuevo': pantalla = <EquipoForm go={go} />; break
+    case 'equipo-editar': pantalla = <EquipoForm id={id} go={go} />; break
+    case 'equipo': pantalla = <EquipoDetalle key={id} id={id} go={go} />; break
+    case 'reparacion-nueva': pantalla = <ReparacionNueva equipoId={id} go={go} />; break
+    case 'reparacion': pantalla = <ReparacionDetalle key={id} id={id} go={go} />; break
+    case 'registro': pantalla = <Registro go={go} />; break
+    case 'herramientas': pantalla = <Herramientas />; break
+    case 'ajustes': pantalla = <Ajustes />; break
+    default:
+      pantalla = SCREENS[nombre] ? <Placeholder screen={SCREENS[nombre]} go={go} /> : <Home go={go} />
+  }
+
+  // Qué pestaña de la barra inferior se marca como activa.
+  const pestana = nombre.startsWith('equipo') ? 'equipos' : nombre.startsWith('reparacion') ? 'registro' : nombre
+
+  return (
+    <div className="app">
+      <main className="content">{pantalla}</main>
+      <nav className="bottom-nav" aria-label="Navegación principal">
+        {Object.keys(NAV_LABELS).map((nid) => (
+          <button key={nid} className={pestana === nid ? 'active' : ''} onClick={() => go(nid)}>
+            <span aria-hidden="true">{SCREENS[nid].icon}</span>
+            <small>{NAV_LABELS[nid]}</small>
+          </button>
+        ))}
+      </nav>
+    </div>
+  )
+}
