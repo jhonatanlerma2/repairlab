@@ -94,6 +94,8 @@ export function Leccion({ id, go }) {
         </section>
       ))}
 
+      <button className="btn ghost wide" onClick={() => go(`tutor/${l.id}`)}>💬 ¿Dudas? Pregúntale al tutor sobre esta lección</button>
+
       <h2 className="section">Comprueba lo que aprendiste</h2>
       {l.quiz.map((q, i) => (
         <section key={i} className="card">

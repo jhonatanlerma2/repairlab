@@ -15,6 +15,7 @@ import { BibliotecaLista, ComponenteDetalle } from './screens/Biblioteca.jsx'
 import { DiagnosticoLista, GuiaRunner } from './screens/Diagnostico.jsx'
 import { Calculadora } from './screens/Calculadora.jsx'
 import { Ruta, Leccion, Practica, Progreso } from './screens/Aprender.jsx'
+import { Analizador, Tutor } from './screens/IA.jsx'
 import { SCREENS, NAV_LABELS } from './screens.js'
 
 function leerRuta() {
@@ -62,6 +63,8 @@ export default function App() {
     case 'leccion': pantalla = <Leccion key={id} id={id} go={go} />; break
     case 'practica': pantalla = <Practica key={id} id={id} go={go} />; break
     case 'progreso': pantalla = <Progreso go={go} />; break
+    case 'analizador': pantalla = <Analizador go={go} />; break
+    case 'tutor': pantalla = <Tutor key={id ?? 'general'} leccionId={id} go={go} />; break
     default:
       pantalla = SCREENS[nombre] ? <Placeholder screen={SCREENS[nombre]} go={go} /> : <Home go={go} />
   }

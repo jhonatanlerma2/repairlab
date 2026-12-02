@@ -70,6 +70,14 @@ export default function Home({ go }) {
       </section>
 
       <section className="card">
+        <h2>🤖 Asistente IA</h2>
+        <div className="grid2">
+          <button className="btn ghost" onClick={() => go('analizador')}>📷 Analizar foto</button>
+          <button className="btn ghost" onClick={() => go('tutor')}>💬 Preguntar</button>
+        </div>
+      </section>
+
+      <section className="card">
         <h2>Tu siguiente paso</h2>
         {sig ? (
           <button className="row" onClick={() => go(`${sig.tipo}/${sig.item.id}`)}>

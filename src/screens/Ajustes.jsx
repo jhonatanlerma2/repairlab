@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db.js'
 import { exportarTodo, importarTodo } from '../lib/backup.js'
 import { TopBar } from '../components/ui.jsx'
+import ClaveIA from '../components/ClaveIA.jsx'
 
 export function Ajustes() {
   const [msg, setMsg] = useState('')
@@ -52,7 +53,9 @@ export function Ajustes() {
         {msg && <p className="small">{msg}</p>}
       </section>
 
-      <p className="muted small center">RepairLab AI · versión 0.3 (Fase 3)</p>
+      <ClaveIA />
+
+      <p className="muted small center">RepairLab AI · versión 0.4 (Fase 4)</p>
     </div>
   )
 }

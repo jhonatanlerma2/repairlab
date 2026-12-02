@@ -254,6 +254,28 @@ textarea { resize: vertical; }
 .stage-row .bar { grid-column: 1 / -1; margin: 4px 0 0; }
 .hist { display: flex; justify-content: space-between; gap: 8px; background: var(--card); border-radius: 12px; padding: 10px 12px; }
 
+/* ---------- Fase 4: IA ---------- */
+.preview { width: 100%; max-height: 360px; object-fit: contain; border-radius: var(--radius); background: #000; margin-bottom: 6px; }
+.ai-card { border-left: 4px solid #a78bfa; }
+.ai-text h3 { font-size: 0.98rem; margin: 12px 0 4px; color: var(--accent); }
+.ai-text h3:first-child { margin-top: 0; }
+.ai-text p { margin: 4px 0; }
+.thinking { animation: pulso 1.4s ease-in-out infinite; }
+@keyframes pulso { 50% { opacity: 0.4; } }
+
+.chat { padding-bottom: 110px; }
+.bubble { border-radius: 14px; padding: 10px 14px; margin: 8px 0; max-width: 92%; line-height: 1.45; white-space: pre-wrap; }
+.bubble.user { background: #3b2f1a; margin-left: auto; }
+.bubble.assistant { background: var(--card); white-space: normal; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { background: var(--card-2); border: 1px solid #2f3b48; border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; text-align: left; }
+.chat-input {
+  position: fixed; left: 0; right: 0; bottom: calc(58px + env(safe-area-inset-bottom));
+  display: flex; gap: 8px; padding: 8px 12px; background: var(--bg); border-top: 1px solid #2a3542;
+  max-width: 720px; margin: 0 auto;
+}
+.chat-input textarea { resize: none; }
+
 @media (min-width: 600px) {
   .tiles { grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .tile { min-height: 120px; font-size: 0.95rem; }
