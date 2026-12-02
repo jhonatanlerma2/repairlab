@@ -223,6 +223,37 @@ textarea { resize: vertical; }
 .row-card { width: 100%; display: flex; justify-content: space-between; align-items: center; border: none; text-align: left; }
 .link { background: none; border: none; color: var(--accent); padding: 0; text-decoration: underline; }
 
+/* ---------- Fase 3: aprender y progreso ---------- */
+.header-actions { display: flex; align-items: center; gap: 6px; }
+.level { border: none; color: var(--text); }
+.icon-btn.big { font-size: 1.4rem; }
+
+.bar { height: 8px; background: var(--card-2); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+.bar span { display: block; height: 100%; background: var(--ok); border-radius: 999px; transition: width .3s; }
+
+.stage { margin-top: 18px; }
+.stage-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.stage-head h2 { margin: 0; }
+.stage.locked { opacity: 0.6; }
+.warn-text { color: var(--warn); }
+
+.card.tip { border-left: 4px solid var(--ok); }
+.card.example { border-left: 4px solid #6ea8ff; }
+
+.quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.quiz-op { text-align: left; background: var(--card-2); border: 2px solid transparent; border-radius: 10px; padding: 10px 12px; }
+.quiz-op.sel { border-color: var(--accent); }
+.quiz-op.ok { border-color: var(--ok); background: #1d3b2f; }
+.quiz-op.bad { border-color: #ff6b6b; background: #3b1d1d; }
+.quiz-op:disabled { cursor: default; color: var(--text); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.level-card { display: flex; align-items: center; gap: 16px; }
+.big-level { font-size: 2.6rem; font-weight: 800; color: var(--accent); background: var(--card-2); border-radius: 16px; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; }
+.stage-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; background: var(--card); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.stage-row .bar { grid-column: 1 / -1; margin: 4px 0 0; }
+.hist { display: flex; justify-content: space-between; gap: 8px; background: var(--card); border-radius: 12px; padding: 10px 12px; }
+
 @media (min-width: 600px) {
   .tiles { grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .tile { min-height: 120px; font-size: 0.95rem; }

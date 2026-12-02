@@ -1,8 +1,9 @@
-// Home.jsx — pantalla principal. Muestra lo que está en curso y da acceso a los módulos.
+// Home.jsx — pantalla principal. Muestra tu nivel, lo que está en curso y el siguiente paso de aprendizaje.
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db.js'
 import { SAFETY_TIPS, RISK } from '../data/safety.js'
 import { SCREENS } from '../screens.js'
+import { useProgreso } from '../lib/progress.js'
 
 const TILES = ['equipos', 'reparacion-nueva', 'diagnostico', 'biblioteca', 'herramientas', 'calculadora']
 
@@ -14,8 +15,10 @@ export default function Home({ go }) {
   const abiertas = useLiveQuery(() => db.reparaciones.where('estado').equals('abierta').reverse().sortBy('actualizado'), []) ?? []
   const equipos = useLiveQuery(() => db.equipos.toArray(), []) ?? []
   const nombre = (eid) => { const e = equipos.find((x) => x.id === eid); return e ? `${e.marca} ${e.modelo}` : '' }
+  const { resumen } = useProgreso()
+  const sig = resumen.siguiente
 
-  const contador = { equipos: equipos.length, 'reparacion-nueva': null }
+  const contador = { equipos: equipos.length }
 
   return (
     <div className="home">
@@ -24,7 +27,10 @@ export default function Home({ go }) {
           <h1>🔧 RepairLab AI</h1>
           <p className="muted">Mi laboratorio de electrónica</p>
         </div>
-        <div className="level">Nivel 0 ⭐<br /><small>Seguridad</small></div>
+        <div className="header-actions">
+          <button className="level" onClick={() => go('progreso')}>Nivel {resumen.nivel} ⭐<br /><small>{resumen.etapaActual.titulo}</small></button>
+          <button className="icon-btn big" onClick={() => go('ajustes')} aria-label="Ajustes">⚙️</button>
+        </div>
       </header>
 
       <section className="card safety" aria-label="Recordatorio de seguridad">
@@ -64,14 +70,17 @@ export default function Home({ go }) {
       </section>
 
       <section className="card">
-        <h2>Próxima práctica sugerida</h2>
-        <p>{RISK.verde.emoji} <strong>Prepara tu mesa de trabajo</strong></p>
-        <p className="muted">Superficie despejada, buena luz y una caja para tornillos. Es la etapa 0 del plan de aprendizaje.</p>
+        <h2>Tu siguiente paso</h2>
+        {sig ? (
+          <button className="row" onClick={() => go(`${sig.tipo}/${sig.item.id}`)}>
+            <div>
+              <strong>{sig.tipo === 'leccion' ? '📖' : '🛠️'} {sig.item.titulo}</strong>
+              <div className="muted small">Etapa {sig.etapa} · {sig.tipo === 'leccion' ? `Lección · ${sig.item.minutos} min` : `Práctica ${RISK[sig.item.riesgo].emoji}`}</div>
+            </div>
+            <span className="go">Empezar ›</span>
+          </button>
+        ) : <p className="muted">¡Completaste todo el contenido disponible! Pronto llegarán las etapas siguientes.</p>}
       </section>
-
-      <button className="card row-card" onClick={() => go('progreso')}>
-        <span>🎓 Mi progreso</span><span className="muted small">Fase 3 ›</span>
-      </button>
     </div>
   )
 }

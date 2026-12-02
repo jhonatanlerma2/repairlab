@@ -12,17 +12,17 @@ const blobABase64 = (blob) => new Promise((resolve, reject) => {
 const base64ABlob = async (dataUrl) => (await fetch(dataUrl)).blob()
 
 export async function exportarTodo() {
-  const [equipos, reparaciones, herramientas, fotos] = await Promise.all([
-    db.equipos.toArray(), db.reparaciones.toArray(), db.herramientas.toArray(), db.fotos.toArray()
+  const [equipos, reparaciones, herramientas, fotos, progreso] = await Promise.all([
+    db.equipos.toArray(), db.reparaciones.toArray(), db.herramientas.toArray(), db.fotos.toArray(), db.progreso.toArray()
   ])
   const fotosTexto = await Promise.all(
     fotos.map(async ({ blob, ...resto }) => ({ ...resto, data: await blobABase64(blob) }))
   )
   const contenido = {
     app: 'RepairLab AI',
-    version: 1,
+    version: 2,
     exportado: new Date().toISOString(),
-    equipos, reparaciones, herramientas, fotos: fotosTexto
+    equipos, reparaciones, herramientas, progreso, fotos: fotosTexto
   }
   const archivo = new Blob([JSON.stringify(contenido)], { type: 'application/json' })
   const fecha = new Date().toISOString().slice(0, 10)
@@ -43,12 +43,13 @@ export async function importarTodo(file) {
   const fotos = await Promise.all(
     (datos.fotos ?? []).map(async ({ data, ...resto }) => ({ ...resto, blob: await base64ABlob(data) }))
   )
-  await db.transaction('rw', db.equipos, db.reparaciones, db.herramientas, db.fotos, async () => {
-    await Promise.all([db.equipos.clear(), db.reparaciones.clear(), db.herramientas.clear(), db.fotos.clear()])
+  await db.transaction('rw', [db.equipos, db.reparaciones, db.herramientas, db.fotos, db.progreso], async () => {
+    await Promise.all([db.equipos.clear(), db.reparaciones.clear(), db.herramientas.clear(), db.fotos.clear(), db.progreso.clear()])
     await db.equipos.bulkAdd(datos.equipos)
     await db.reparaciones.bulkAdd(datos.reparaciones ?? [])
     await db.herramientas.bulkAdd(datos.herramientas ?? [])
     await db.fotos.bulkAdd(fotos)
+    await db.progreso.bulkAdd(datos.progreso ?? []) // las copias de la versión 1 no traen progreso
   })
   return { equipos: datos.equipos.length, reparaciones: (datos.reparaciones ?? []).length, fotos: fotos.length }
 }

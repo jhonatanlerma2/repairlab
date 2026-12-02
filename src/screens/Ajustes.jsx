@@ -34,7 +34,7 @@ export function Ajustes() {
 
   return (
     <div>
-      <TopBar title="Ajustes" />
+      <TopBar title="Ajustes" onBack={() => history.back()} />
       <section className="card">
         <h2>Tus datos</h2>
         <p className="muted">Se guardan solo en este dispositivo{totales ? `: ${totales.equipos} equipos, ${totales.reparaciones} reparaciones y ${totales.fotos} fotos` : ''}.</p>
@@ -52,7 +52,7 @@ export function Ajustes() {
         {msg && <p className="small">{msg}</p>}
       </section>
 
-      <p className="muted small center">RepairLab AI · versión 0.2 (Fase 2)</p>
+      <p className="muted small center">RepairLab AI · versión 0.3 (Fase 3)</p>
     </div>
   )
 }

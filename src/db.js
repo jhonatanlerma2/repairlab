@@ -21,6 +21,12 @@ db.version(1).stores({
   herramientas: '++id, estado, etapa'
 })
 
+// Versión 2 (Fase 3): se agrega la tabla "progreso" (lecciones y prácticas completadas).
+// Dexie actualiza la base de datos existente sin perder lo que ya tenías.
+db.version(2).stores({
+  progreso: 'id, tipo, etapa'
+})
+
 // La primera vez que se crea la base, cargamos la lista de herramientas del plan.
 db.on('populate', (tx) => {
   tx.table('herramientas').bulkAdd(HERRAMIENTAS_INICIALES.map((h) => ({ ...h, notas: '' })))

@@ -14,6 +14,7 @@ import { Ajustes } from './screens/Ajustes.jsx'
 import { BibliotecaLista, ComponenteDetalle } from './screens/Biblioteca.jsx'
 import { DiagnosticoLista, GuiaRunner } from './screens/Diagnostico.jsx'
 import { Calculadora } from './screens/Calculadora.jsx'
+import { Ruta, Leccion, Practica, Progreso } from './screens/Aprender.jsx'
 import { SCREENS, NAV_LABELS } from './screens.js'
 
 function leerRuta() {
@@ -57,12 +58,19 @@ export default function App() {
     case 'diagnostico': pantalla = <DiagnosticoLista go={go} />; break
     case 'guia': pantalla = <GuiaRunner key={id} guiaId={id} go={go} />; break
     case 'calculadora': pantalla = <Calculadora go={go} />; break
+    case 'aprender': pantalla = <Ruta go={go} />; break
+    case 'leccion': pantalla = <Leccion key={id} id={id} go={go} />; break
+    case 'practica': pantalla = <Practica key={id} id={id} go={go} />; break
+    case 'progreso': pantalla = <Progreso go={go} />; break
     default:
       pantalla = SCREENS[nombre] ? <Placeholder screen={SCREENS[nombre]} go={go} /> : <Home go={go} />
   }
 
   // Qué pestaña de la barra inferior se marca como activa.
-  const pestana = nombre.startsWith('equipo') ? 'equipos' : nombre.startsWith('reparacion') ? 'registro' : nombre
+  const pestana = nombre.startsWith('equipo') ? 'equipos'
+    : nombre.startsWith('reparacion') ? 'registro'
+    : ['leccion', 'practica', 'progreso'].includes(nombre) ? 'aprender'
+    : nombre
 
   return (
     <div className="app">
