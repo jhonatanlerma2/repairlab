@@ -4,7 +4,7 @@ import { db } from '../db.js'
 import { SAFETY_TIPS, RISK } from '../data/safety.js'
 import { SCREENS } from '../screens.js'
 
-const TILES = ['equipos', 'reparacion-nueva', 'biblioteca', 'herramientas', 'calculadora', 'progreso']
+const TILES = ['equipos', 'reparacion-nueva', 'diagnostico', 'biblioteca', 'herramientas', 'calculadora']
 
 export default function Home({ go }) {
   // Un recordatorio distinto cada día.
@@ -68,6 +68,10 @@ export default function Home({ go }) {
         <p>{RISK.verde.emoji} <strong>Prepara tu mesa de trabajo</strong></p>
         <p className="muted">Superficie despejada, buena luz y una caja para tornillos. Es la etapa 0 del plan de aprendizaje.</p>
       </section>
+
+      <button className="card row-card" onClick={() => go('progreso')}>
+        <span>🎓 Mi progreso</span><span className="muted small">Fase 3 ›</span>
+      </button>
     </div>
   )
 }

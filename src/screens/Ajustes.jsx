@@ -52,7 +52,7 @@ export function Ajustes() {
         {msg && <p className="small">{msg}</p>}
       </section>
 
-      <p className="muted small center">RepairLab AI · versión 0.1 (Fase 1)</p>
+      <p className="muted small center">RepairLab AI · versión 0.2 (Fase 2)</p>
     </div>
   )
 }

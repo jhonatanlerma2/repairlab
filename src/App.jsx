@@ -11,11 +11,16 @@ import { EquiposLista, EquipoForm, EquipoDetalle } from './screens/Equipos.jsx'
 import { ReparacionNueva, ReparacionDetalle, Registro } from './screens/Reparaciones.jsx'
 import { Herramientas } from './screens/Herramientas.jsx'
 import { Ajustes } from './screens/Ajustes.jsx'
+import { BibliotecaLista, ComponenteDetalle } from './screens/Biblioteca.jsx'
+import { DiagnosticoLista, GuiaRunner } from './screens/Diagnostico.jsx'
+import { Calculadora } from './screens/Calculadora.jsx'
 import { SCREENS, NAV_LABELS } from './screens.js'
 
 function leerRuta() {
   const [nombre = '', param] = window.location.hash.replace('#', '').split('/')
-  return { nombre: nombre || 'inicio', id: param ? Number(param) : undefined }
+  // Los registros de la base usan números; las fichas de la biblioteca y las guías usan texto.
+  const id = param === undefined ? undefined : (/^\d+$/.test(param) ? Number(param) : param)
+  return { nombre: nombre || 'inicio', id }
 }
 
 export default function App() {
@@ -47,6 +52,11 @@ export default function App() {
     case 'registro': pantalla = <Registro go={go} />; break
     case 'herramientas': pantalla = <Herramientas />; break
     case 'ajustes': pantalla = <Ajustes />; break
+    case 'biblioteca': pantalla = <BibliotecaLista go={go} />; break
+    case 'componente': pantalla = <ComponenteDetalle id={id} go={go} />; break
+    case 'diagnostico': pantalla = <DiagnosticoLista go={go} />; break
+    case 'guia': pantalla = <GuiaRunner key={id} guiaId={id} go={go} />; break
+    case 'calculadora': pantalla = <Calculadora go={go} />; break
     default:
       pantalla = SCREENS[nombre] ? <Placeholder screen={SCREENS[nombre]} go={go} /> : <Home go={go} />
   }

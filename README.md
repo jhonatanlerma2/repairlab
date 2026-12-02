@@ -41,7 +41,7 @@ public/             iconos de la app
 
 0. Preparación ✅
 1. MVP: equipos, reparaciones, herramientas, copias de seguridad ✅
-2. Biblioteca de componentes, diagnóstico guiado, calculadora
+2. Biblioteca de componentes, diagnóstico guiado, calculadora ✅
 3. Tutor, prácticas y progreso
 4. IA: analizador de fotos y tutor conversacional
 5. Sincronización en la nube

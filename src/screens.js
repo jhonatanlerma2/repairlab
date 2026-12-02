@@ -6,6 +6,7 @@ export const SCREENS = {
   registro: { title: 'Registro de reparaciones', icon: '📋', phase: 1 },
   herramientas: { title: 'Herramientas', icon: '🧰', phase: 1 },
   ajustes: { title: 'Ajustes', icon: '⚙️', phase: 1 },
+  diagnostico: { title: 'Diagnóstico guiado', icon: '🔍', phase: 2 },
   biblioteca: { title: 'Biblioteca de componentes', icon: '📚', phase: 2 },
   calculadora: { title: 'Calculadora de reparación', icon: '💲', phase: 2 },
   progreso: { title: 'Mi progreso', icon: '🎓', phase: 3 }

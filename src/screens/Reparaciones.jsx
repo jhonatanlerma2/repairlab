@@ -8,6 +8,7 @@ import { db, ahora } from '../db.js'
 import { RESULTADOS, MODOS_MEDICION, labelDe } from '../data/catalogs.js'
 import { RISK } from '../data/safety.js'
 import { Field, Select, TopBar, Empty, Fotos, Badge } from '../components/ui.jsx'
+import { dinero } from './Calculadora.jsx'
 
 const RIESGOS = Object.entries(RISK).map(([id, r]) => ({ id, label: `${r.emoji} ${r.label}` }))
 
@@ -171,6 +172,17 @@ export function ReparacionDetalle({ id, go }) {
 
       <Field label="4. Solución aplicada"><textarea rows={3} value={r.solucion} onChange={(e) => set('solucion')(e.target.value)} /></Field>
       <Field label="5. Resultado"><Select value={r.resultado} onChange={set('resultado')} options={RESULTADOS} /></Field>
+
+      {r.costos && (
+        <section className="card">
+          <h2>💲 Costos</h2>
+          <div className="calc-row"><span>Materiales</span><strong>{dinero(r.costos.materiales)}</strong></div>
+          <div className="calc-row"><span>Mano de obra</span><strong>{dinero(r.costos.manoObra)}</strong></div>
+          <div className="calc-row"><span>Precio</span><strong>{dinero(r.costos.precio)}</strong></div>
+          <div className="calc-row"><span>Ganancia</span><strong>{dinero(r.costos.ganancia)}</strong></div>
+          <p className="muted small">Calculado el {new Date(r.costos.fecha).toLocaleDateString()}. Para recalcular, usa la Calculadora y guárdalo de nuevo aquí.</p>
+        </section>
+      )}
 
       <h2 className="section">Fotos de la reparación</h2>
       <Fotos donde={{ reparacionId: id }} />
